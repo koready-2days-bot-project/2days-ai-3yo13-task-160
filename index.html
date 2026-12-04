@@ -2,97 +2,122 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Lieferoo Design Hand-off</title>
-<link rel="stylesheet" href="styles.css">
+<title>Lieferoo Core Flow Wireframes</title>
+<style>
+:root {
+  /* design tokens – use values from the design guide */
+  --spacing-4: 4px; --spacing-8: 8px; --spacing-12: 12px; --spacing-16: 16px; --spacing-24: 24px;
+  --color-primary: #007AFF; /* use the value from the design guide */
+  --color-error: #FF3B30;   /* use the value from the design guide */
+  --color-bg: #FFFFFF;     /* use the value from the design guide */
+  --color-text: #000000;   /* use the value from the design guide */
+  --font-family: system-ui, sans-serif; /* use the value from the design guide */
+  --font-size-base: 16px; /* use the value from the design guide */
+}
+body {font-family: var(--font-family); background:#f5f5f5; margin:0; padding:var(--spacing-16);}
+h1 {font-size:1.5rem; margin-bottom:var(--spacing-16);}
+.phone-frame {width:390px; height:844px; border:1px solid #ccc; border-radius:24px; overflow:hidden; background:var(--color-bg); margin-bottom:var(--spacing-24); position:relative;}
+.screen {position:absolute; top:0; left:0; width:100%; height:100%; padding:var(--spacing-16); box-sizing:border-box;}
+.label {position:absolute; top:4px; left:4px; background:#fff; padding:2px 4px; font-size:0.75rem; border:1px solid #ddd;}
+.logo {font-weight:bold; font-size:1.2rem; margin-bottom:var(--spacing-12);}
+.header {font-size:1.1rem; margin-bottom:var(--spacing-12);}
+.input, .textarea {width:100%; padding:var(--spacing-8); border:1px solid #ddd; margin-bottom:var(--spacing-12); font-size:1rem;}
+.button {display:inline-block; padding:var(--spacing-8) var(--spacing-16); background:var(--color-primary); color:#fff; text-align:center; border:none; border-radius:4px; font-size:1rem;}
+.error {color:var(--color-error); font-size:0.9rem; margin-top:-var(--spacing-8); margin-bottom:var(--spacing-12);}
+.loading {font-style:italic; color:#666;}
+</style>
 </head>
 <body>
 <h1>Lieferoo – Core Flow Wireframes</h1>
-<p>Phone frame: 390 × 844 px. Colors, spacing and type follow the design guide.</p>
-<div class="flow">
-  <section class="screen-set">
-    <h2>1. User Address Entry (English)</h2>
-    <div class="phone">
-      <div class="state label">Default</div>
-      <div class="state default">
-        <label class="field-label">Delivery address</label>
-        <input type="text" placeholder="Will be shown to rider in original form" class="input" maxlength="100" />
-        <button class="primary">Next</button>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="state label">Empty</div>
-      <div class="state empty">
-        <label class="field-label">Delivery address</label>
-        <input type="text" placeholder="Will be shown to rider in original form" class="input" maxlength="100" />
-        <button class="primary disabled" disabled>Next</button>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="state label">Error</div>
-      <div class="state error">
-        <label class="field-label">Delivery address</label>
-        <input type="text" class="input error" value="" />
-        <span class="error-msg">Address required (max 100 characters)</span>
-        <button class="primary disabled" disabled>Next</button>
-      </div>
-    </div>
-  </section>
+<p>Legend: colors and typography follow the design guide (values omitted for brevity).</p>
 
-  <section class="screen-set">
-    <h2>2. User Special Request (English)</h2>
-    <div class="phone">
-      <div class="state label">Default</div>
-      <div class="state default">
-        <label class="field-label">Special request (optional)</label>
-        <textarea placeholder="Any note for the rider" class="textarea" maxlength="100"></textarea>
-        <button class="primary">Confirm</button>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="state label">Empty</div>
-      <div class="state empty">
-        <label class="field-label">Special request (optional)</label>
-        <textarea placeholder="Any note for the rider" class="textarea" maxlength="100"></textarea>
-        <button class="primary">Confirm</button>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="state label">Error</div>
-      <div class="state error">
-        <label class="field-label">Special request (optional)</label>
-        <textarea class="textarea error" maxlength="100"></textarea>
-        <span class="error-msg">Too long (max 100 characters)</span>
-        <button class="primary disabled" disabled>Confirm</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen-set">
-    <h2>3. Rider Order Detail (Korean)</h2>
-    <div class="phone">
-      <div class="state label">Default</div>
-      <div class="state default">
-        <div class="rider-box">
-          <h3 class="rider-title">외국인 고객 정보</h3>
-          <p class="rider-label">주소</p>
-          <p class="rider-value">10, Donggyo-ro 51-gil, Mapo-gu, Seoul</p>
-          <p class="rider-label">특별 요청</p>
-          <p class="rider-value">Leave at the door</p>
-        </div>
-        <button class="primary">배달 완료</button>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="state label">Loading</div>
-      <div class="state loading">
-        <div class="spinner"></div>
-        <p class="loading-text">데이터 로딩 중...</p>
-      </div>
-    </div>
-  </section>
+<!-- Screen 1 – Address Entry (English) -->
+<div class="phone-frame">
+  <div class="screen" style="background:#e8f4ff;">
+    <div class="label">Default</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">Enter delivery address</div>
+    <input class="input" type="text" placeholder="10, Donggyo-ro 51-gil, Mapo-gu, Seoul" value="10, Donggyo-ro 51-gil, Mapo-gu, Seoul" />
+    <button class="button">Next</button>
+  </div>
 </div>
-<footer>
-  <p>Design hand‑off spec: <a href="spec.md">spec.md</a></p>
-</footer>
+<div class="phone-frame">
+  <div class="screen" style="background:#fff3e0;">
+    <div class="label">Empty</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">Enter delivery address</div>
+    <input class="input" type="text" placeholder="Enter address" />
+    <button class="button" disabled>Next</button>
+  </div>
+</div>
+<div class="phone-frame">
+  <div class="screen" style="background:#ffe8e8;">
+    <div class="label">Error</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">Enter delivery address</div>
+    <input class="input" type="text" placeholder="Enter address" />
+    <div class="error">Invalid address format</div>
+    <button class="button" disabled>Next</button>
+  </div>
+</div>
+
+<!-- Screen 2 – Delivery Notes (English) -->
+<div class="phone-frame">
+  <div class="screen" style="background:#e8f4ff;">
+    <div class="label">Default</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">Special requests</div>
+    <textarea class="textarea" rows="4">Ring the bell, please.</textarea>
+    <button class="button">Confirm</button>
+  </div>
+</div>
+<div class="phone-frame">
+  <div class="screen" style="background:#fff3e0;">
+    <div class="label">Empty</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">Special requests</div>
+    <textarea class="textarea" rows="4" placeholder="Add any notes for the rider"></textarea>
+    <button class="button">Confirm</button>
+  </div>
+</div>
+<div class="phone-frame">
+  <div class="screen" style="background:#ffe8e8;">
+    <div class="label">Error</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">Special requests</div>
+    <textarea class="textarea" rows="4">[Too long text...]</textarea>
+    <div class="error">Request exceeds 200 characters</div>
+    <button class="button" disabled>Confirm</button>
+  </div>
+</div>
+
+<!-- Screen 3 – Rider Order Detail (Korean) -->
+<div class="phone-frame">
+  <div class="screen" style="background:#e8f4ff;">
+    <div class="label">Default</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">주문 상세</div>
+    <div>주소: 10, Donggyo-ro 51-gil, Mapo-gu, Seoul</div>
+    <div>특별 요청: Ring the bell, please.</div>
+    <button class="button">배달 완료</button>
+  </div>
+</div>
+<div class="phone-frame">
+  <div class="screen" style="background:#fff3e0;">
+    <div class="label">Loading</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">주문 상세</div>
+    <div class="loading">Loading order information…</div>
+  </div>
+</div>
+<div class="phone-frame">
+  <div class="screen" style="background:#ffe8e8;">
+    <div class="label">Error</div>
+    <div class="logo">Lieferoo</div>
+    <div class="header">주문 상세</div>
+    <div class="error">Failed to load order details.</div>
+  </div>
+</div>
+
 </body>
 </html>
