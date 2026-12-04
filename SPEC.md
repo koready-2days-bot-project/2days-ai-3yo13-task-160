@@ -1,3 +1,1 @@
-# Core flow wireframes
-
-See the attached design.
+See spec.md file content above
